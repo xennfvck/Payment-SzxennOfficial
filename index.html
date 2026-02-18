@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Payment SzxennOfficial.ID</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+body{background:url("https://risrfgvolfxuavpsmfjn.supabase.co/storage/v1/object/public/uploads/1771435855427-7ryb6lf8.jpg") center/cover no-repeat fixed;color:#fff;min-height:100vh;}
+#loading{position:fixed;inset:0;background:#000814;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;}
+.loader{width:48px;height:48px;border:4px solid #ffffff20;border-top:4px solid #3b82f6;border-radius:50%;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loading span{margin-top:14px;letter-spacing:3px;font-size:12px;opacity:.75;}
+.container{display:none;min-height:100vh;padding:16px;display:flex;justify-content:center;align-items:center;}
+.card{width:100%;max-width:420px;background:rgba(255,255,255,.07);backdrop-filter:blur(24px);border-radius:34px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.75);position:relative;overflow:hidden;}
+.card::after{content:"";position:absolute;inset:0;display:flex;justify-content:center;align-items:center;font-size:56px;font-weight:800;color:rgba(255,255,255,.025);transform:rotate(-20deg);pointer-events:none;}
+.title{text-align:center;font-size:20px;font-weight:700;letter-spacing:.6px;margin-bottom:18px;}
+.media{width:100%;border-radius:20px;margin-bottom:18px;box-shadow:0 18px 40px rgba(0,0,0,.6);}
+.qris-box{margin-bottom:18px;}
+.zoom-btn{margin-top:12px;width:100%;border:none;border-radius:16px;padding:12px;background:rgba(255,255,255,.06);color:white;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s;}
+.zoom-btn:active{transform:scale(.96);}
+.zoom-btn svg{width:18px;height:18px;fill:white;}
+.payment{background:rgba(255,255,255,.06);border-radius:20px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;position:relative;}
+.payment small{opacity:.85;}
+.copy{background:rgba(255,255,255,.06);border:none;width:38px;height:38px;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;}
+.copy:active{transform:scale(.9);}
+.copy svg{width:18px;height:18px;fill:#fff;}
+.copied{position:absolute;bottom:-18px;right:12px;background:#111;font-size:11px;padding:4px 12px;border-radius:999px;opacity:0;transition:.25s;}
+.copied.show{opacity:1;}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;justify-content:center;align-items:center;z-index:99999;}
+#zoom img{max-width:90%;border-radius:26px;}
+.close-btn{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;}
+.close-btn:active{transform:scale(.9);}
+.close-btn svg{width:18px;height:18px;fill:#fff;}
+</style>
+</head>
+<body oncontextmenu="return false">
+<div id="loading"><div class="loader"></div><span>LOADING</span></div>
+<div id="zoom">
+<button class="close-btn" onclick="closeZoom()"><svg viewBox="0 0 24 24"><path d="M18.3 5.7a1 1 0 0 0-1.4 0L12 10.6 7.1 5.7a1 1 0 1 0-1.4 1.4L10.6 12l-4.9 4.9a1 1 0 0 0 1.4 1.4L12 13.4l4.9 4.9a1 1 0 0 0 1.4-1.4L13.4 12l4.9-4.9a1 1 0 0 0 0-1.4z"/></svg></button>
+<img src="https://risrfgvolfxuavpsmfjn.supabase.co/storage/v1/object/public/uploads/1771435017636-tktsd3fq.jpg" alt="QRIS">
+</div>
+<div class="container" id="main">
+<div class="card">
+<div class="title">Payment By SzxennOfficial.ID</div>
+<video class="media" autoplay loop muted playsinline>
+<source src="https://files.catbox.moe/xgd8g7.MP4" type="video/mp4">
+</video>
+<div class="qris-box">
+<button class="zoom-btn" onclick="openZoom()">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10 0h2v2h-2v-2zm0 4h2v2h-2v-2zm4-4h2v6h-6v-2h4v-4zm-2 2h2v2h-2v-2z"/></svg>Lihat Qris</button>
+</div>
+<div class="payment">
+  <div>
+    Dana<br>
+    <small id="dana">085274198259</small><br>
+    <small>A/N : santi alia</small>
+  </div>
+  <button class="copy" onclick="copyText('dana',this)">
+    <svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7z"/></svg>
+  </button>
+  <div class="copied">Copied</div>
+</div>
+
+<div class="payment">
+  <div>
+    GoPay<br>
+    <small id="gopay">085274198259</small><br>
+    <small>A/N : santi alia</small>
+  </div>
+  <button class="copy" onclick="copyText('gopay',this)">
+    <svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7z"/></svg>
+  </button>
+  <div class="copied">Copied</div>
+</div>
+</div>
+</div>
+<script>
+const loading = document.getElementById("loading");
+const main = document.getElementById("main");
+setTimeout(()=>{loading.style.display="none";main.style.display="flex";},1400);
+function copyText(id,btn){const text=document.getElementById(id).innerText;navigator.clipboard.writeText(text).then(()=>{const badge=btn.parentElement.querySelector(".copied");badge.classList.add("show");setTimeout(()=>badge.classList.remove("show"),1400);});}
+function openZoom(){document.getElementById("zoom").style.display="flex";}
+function closeZoom(){document.getElementById("zoom").style.display="none";}
+document.addEventListener("keydown",e=>{if(e.keyCode===123||(e.ctrlKey&&e.shiftKey&&e.keyCode===73)||(e.ctrlKey&&e.keyCode===85)){e.preventDefault();}});
+</script>
+</body>
+</html>
